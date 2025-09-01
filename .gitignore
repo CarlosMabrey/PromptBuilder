@@ -39,4 +39,4 @@ yarn-error.log*
 
 # Dependency directories
 .cache/
-.env
+.env.env
