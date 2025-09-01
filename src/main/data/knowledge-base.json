@@ -1,0 +1,231 @@
+{
+  "frontend": [
+    {
+      "name": "React",
+      "keywords": ["react", "component", "jsx", "spa", "hooks", "state"],
+      "popularity": 0.9,
+      "description": "Popular JavaScript library for building user interfaces",
+      "category": "framework"
+    },
+    {
+      "name": "Vue.js",
+      "keywords": ["vue", "component", "reactive", "template", "composition"],
+      "popularity": 0.7,
+      "description": "Progressive JavaScript framework for building UIs",
+      "category": "framework"
+    },
+    {
+      "name": "Angular",
+      "keywords": ["angular", "typescript", "enterprise", "directive", "service"],
+      "popularity": 0.6,
+      "description": "Platform for building mobile and desktop web applications",
+      "category": "framework"
+    },
+    {
+      "name": "Tailwind CSS",
+      "keywords": ["css", "styling", "utility", "responsive", "design"],
+      "popularity": 0.8,
+      "description": "Utility-first CSS framework",
+      "category": "styling"
+    },
+    {
+      "name": "Material-UI",
+      "keywords": ["material", "components", "design", "react", "ui"],
+      "popularity": 0.7,
+      "description": "React components implementing Google's Material Design",
+      "category": "ui-library"
+    },
+    {
+      "name": "Chakra UI",
+      "keywords": ["chakra", "components", "accessibility", "react", "theme"],
+      "popularity": 0.6,
+      "description": "Modular and accessible component library for React",
+      "category": "ui-library"
+    }
+  ],
+  "backend": [
+    {
+      "name": "Node.js",
+      "keywords": ["javascript", "server", "api", "runtime", "npm"],
+      "popularity": 0.9,
+      "description": "JavaScript runtime built on Chrome's V8 engine",
+      "category": "runtime"
+    },
+    {
+      "name": "Express.js",
+      "keywords": ["express", "middleware", "routing", "web", "server"],
+      "popularity": 0.8,
+      "description": "Fast, unopinionated web framework for Node.js",
+      "category": "framework"
+    },
+    {
+      "name": "FastAPI",
+      "keywords": ["python", "api", "async", "fast", "automatic"],
+      "popularity": 0.7,
+      "description": "Modern, fast web framework for building APIs with Python",
+      "category": "framework"
+    },
+    {
+      "name": "Django",
+      "keywords": ["python", "orm", "admin", "mvc", "batteries"],
+      "popularity": 0.6,
+      "description": "High-level Python web framework",
+      "category": "framework"
+    },
+    {
+      "name": "NestJS",
+      "keywords": ["nest", "typescript", "decorators", "modular", "enterprise"],
+      "popularity": 0.6,
+      "description": "Progressive Node.js framework for building scalable applications",
+      "category": "framework"
+    }
+  ],
+  "database": [
+    {
+      "name": "PostgreSQL",
+      "keywords": ["relational", "sql", "acid", "postgres", "advanced"],
+      "popularity": 0.8,
+      "description": "Advanced open source relational database",
+      "category": "relational"
+    },
+    {
+      "name": "MongoDB",
+      "keywords": ["nosql", "document", "json", "flexible", "scale"],
+      "popularity": 0.7,
+      "description": "Document-oriented NoSQL database",
+      "category": "nosql"
+    },
+    {
+      "name": "SQLite",
+      "keywords": ["lightweight", "embedded", "file", "serverless", "local"],
+      "popularity": 0.6,
+      "description": "Lightweight, serverless database engine",
+      "category": "relational"
+    },
+    {
+      "name": "Redis",
+      "keywords": ["cache", "memory", "session", "key-value", "fast"],
+      "popularity": 0.7,
+      "description": "In-memory data structure store",
+      "category": "cache"
+    },
+    {
+      "name": "Supabase",
+      "keywords": ["postgres", "realtime", "auth", "storage", "edge"],
+      "popularity": 0.6,
+      "description": "Open source Firebase alternative",
+      "category": "baas"
+    }
+  ],
+  "auth": [
+    {
+      "name": "JWT",
+      "keywords": ["token", "stateless", "json", "bearer", "claims"],
+      "popularity": 0.8,
+      "description": "JSON Web Tokens for secure information transmission",
+      "category": "token"
+    },
+    {
+      "name": "OAuth 2.0",
+      "keywords": ["oauth", "social", "third-party", "authorization", "scope"],
+      "popularity": 0.7,
+      "description": "Authorization framework for third-party access",
+      "category": "protocol"
+    },
+    {
+      "name": "Firebase Auth",
+      "keywords": ["firebase", "google", "social", "phone", "email"],
+      "popularity": 0.6,
+      "description": "Authentication service by Google",
+      "category": "service"
+    },
+    {
+      "name": "Auth0",
+      "keywords": ["auth0", "identity", "sso", "enterprise", "universal"],
+      "popularity": 0.6,
+      "description": "Identity platform for developers",
+      "category": "service"
+    },
+    {
+      "name": "NextAuth.js",
+      "keywords": ["nextauth", "next", "providers", "session", "secure"],
+      "popularity": 0.7,
+      "description": "Complete authentication solution for Next.js",
+      "category": "library"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "REST API",
+      "keywords": ["rest", "http", "crud", "stateless", "resource"],
+      "popularity": 0.9,
+      "description": "Representational State Transfer architectural style",
+      "category": "api"
+    },
+    {
+      "name": "GraphQL",
+      "keywords": ["graphql", "query", "mutation", "schema", "flexible"],
+      "popularity": 0.7,
+      "description": "Query language and runtime for APIs",
+      "category": "api"
+    },
+    {
+      "name": "WebSocket",
+      "keywords": ["websocket", "realtime", "bidirectional", "persistent", "live"],
+      "popularity": 0.6,
+      "description": "Protocol for full-duplex communication",
+      "category": "protocol"
+    },
+    {
+      "name": "Stripe",
+      "keywords": ["stripe", "payment", "billing", "subscription", "checkout"],
+      "popularity": 0.8,
+      "description": "Payment processing platform",
+      "category": "payment"
+    },
+    {
+      "name": "Twilio",
+      "keywords": ["twilio", "sms", "voice", "video", "communication"],
+      "popularity": 0.6,
+      "description": "Cloud communications platform",
+      "category": "communication"
+    }
+  ],
+  "deployment": [
+    {
+      "name": "Vercel",
+      "keywords": ["vercel", "serverless", "edge", "next", "frontend"],
+      "popularity": 0.8,
+      "description": "Platform for frontend frameworks and static sites",
+      "category": "hosting"
+    },
+    {
+      "name": "Netlify",
+      "keywords": ["netlify", "jamstack", "cdn", "forms", "functions"],
+      "popularity": 0.7,
+      "description": "Platform for modern web projects",
+      "category": "hosting"
+    },
+    {
+      "name": "Heroku",
+      "keywords": ["heroku", "dyno", "buildpack", "addon", "paas"],
+      "popularity": 0.6,
+      "description": "Cloud platform as a service",
+      "category": "paas"
+    },
+    {
+      "name": "AWS",
+      "keywords": ["aws", "ec2", "s3", "lambda", "cloud"],
+      "popularity": 0.9,
+      "description": "Amazon Web Services cloud platform",
+      "category": "cloud"
+    },
+    {
+      "name": "Docker",
+      "keywords": ["docker", "container", "image", "compose", "deployment"],
+      "popularity": 0.8,
+      "description": "Platform for developing, shipping, and running applications",
+      "category": "containerization"
+    }
+  ]
+}
