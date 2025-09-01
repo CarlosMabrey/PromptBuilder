@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Palette, Check, Eye, Upload, Plus, Sparkles } from 'lucide-react';
+import { Palette, Check, Eye, Upload, Plus, Sparkles, Settings } from 'lucide-react';
+import TemplateManager from './TemplateManager';
 
 function MockupSelection({ project, setProject, isLoading, setIsLoading, onNext, stepData, saveStepData }) {
   const [mockups, setMockups] = useState(stepData?.mockups || []);
   const [selectedMockup, setSelectedMockup] = useState(stepData?.selected || null);
   const [showUploadModal, setShowUploadModal] = useState(false);
+  const [showTemplateManager, setShowTemplateManager] = useState(false);
   const [apiLogs, setApiLogs] = useState([]);
 
   useEffect(() => {
@@ -27,15 +29,31 @@ function MockupSelection({ project, setProject, isLoading, setIsLoading, onNext,
         }
       }
 
-      // If no project or no mockups found, show default templates
+      // Load default templates + custom templates
       const defaultMockups = getDefaultMockups();
-      setMockups(defaultMockups);
+      const customTemplates = loadCustomTemplates();
+      setMockups([...defaultMockups, ...customTemplates]);
     } catch (error) {
       console.error('Failed to load mockups:', error);
       // Fallback to default mockups on error
       const defaultMockups = getDefaultMockups();
       setMockups(defaultMockups);
     }
+  };
+
+  const loadCustomTemplates = () => {
+    try {
+      const savedTemplates = localStorage.getItem('customMockupTemplates');
+      return savedTemplates ? JSON.parse(savedTemplates) : [];
+    } catch (error) {
+      console.error('Failed to load custom templates:', error);
+      return [];
+    }
+  };
+
+  const handleTemplateUpdate = (updatedTemplates) => {
+    // Reload mockups when templates are updated
+    loadMockups();
   };
 
   const getDefaultMockups = () => {
@@ -318,6 +336,14 @@ function MockupSelection({ project, setProject, isLoading, setIsLoading, onNext,
             </button>
             
             <button
+              onClick={() => setShowTemplateManager(true)}
+              className="glass-card px-4 py-2 text-white hover:bg-white/20 transition-all duration-200 rounded-lg flex items-center space-x-2"
+            >
+              <Settings size={16} />
+              <span>Manage Templates</span>
+            </button>
+            
+            <button
               onClick={generateMockupsWithOpenAI}
               disabled={isLoading}
               className="glass-card px-4 py-2 text-white hover:bg-white/20 transition-all duration-200 rounded-lg flex items-center space-x-2 disabled:opacity-50"
@@ -402,6 +428,14 @@ function MockupSelection({ project, setProject, isLoading, setIsLoading, onNext,
             )}
           </div>
         </motion.div>
+      )}
+
+      {/* Template Manager Modal */}
+      {showTemplateManager && (
+        <TemplateManager
+          onClose={() => setShowTemplateManager(false)}
+          onTemplateUpdate={handleTemplateUpdate}
+        />
       )}
 
       {/* Upload Modal */}

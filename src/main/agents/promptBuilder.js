@@ -31,28 +31,44 @@ class PromptBuilderAgent {
   }
 
   async generateWindsurfPrompt(project, idea, mockups, tools) {
-    const selectedMockup = mockups[0]; // Assuming first is selected
+    const selectedMockup = mockups.find(m => m.selected) || mockups[0];
     const toolsList = tools.map(t => t.name).join(', ');
     
     const prompt = `
-Create a comprehensive Windsurf prompt for building this application:
+Create a comprehensive Windsurf prompt for building this application with detailed design specifications:
 
 Project: ${project.name}
 Description: ${project.description}
 Refined Idea: ${idea.refined_text}
-Selected Mockup: ${selectedMockup?.layout_style || 'Standard layout'}
+
+SELECTED DESIGN MOCKUP:
+- Layout Style: ${selectedMockup?.layout_style || 'Standard layout'}
+- UI Elements: ${selectedMockup?.ui_elements?.join(', ') || 'Standard components'}
+- Color Scheme: ${selectedMockup?.color_scheme || 'Professional palette'}
+- Typography: ${selectedMockup?.typography || 'Modern sans-serif'}
+- Design Language: ${selectedMockup?.design_language || 'Clean and modern'}
+- Interaction Patterns: ${selectedMockup?.interaction_patterns || 'Standard web interactions'}
+- Responsive Notes: ${selectedMockup?.responsive_notes || 'Mobile-first design'}
+
 Tech Stack: ${toolsList}
 
 Generate a detailed prompt that includes:
 1. Clear app description and requirements
-2. Specific tech stack instructions
-3. UI/UX requirements based on the mockup
-4. Database schema if needed
-5. API endpoints and functionality
-6. File structure recommendations
-7. Step-by-step implementation guide
+2. Specific tech stack instructions with exact versions
+3. DETAILED UI/UX requirements based on the selected mockup design language
+4. Color palette implementation (CSS variables/Tailwind classes)
+5. Typography hierarchy and font specifications
+6. Component architecture matching the mockup layout
+7. Responsive breakpoints and mobile considerations
+8. Animation and interaction specifications
+9. Database schema if needed
+10. API endpoints and functionality
+11. File structure recommendations
+12. Step-by-step implementation guide
 
-Format as a comprehensive prompt that a developer could copy-paste into Windsurf to build the complete application.
+IMPORTANT: Integrate the mockup's design language throughout the entire prompt. The final application should visually match the selected mockup's style, colors, typography, and interaction patterns.
+
+Format as a comprehensive prompt that a developer could copy-paste into Windsurf to build the complete application with the exact visual design specified.
 `;
 
     try {
@@ -112,7 +128,7 @@ Format as clean, professional Markdown suitable for a project README.
 
   generateFallbackPrompt(data) {
     const { project, idea, mockups, tools } = data;
-    const selectedMockup = mockups[0];
+    const selectedMockup = mockups.find(m => m.selected) || mockups[0];
     const toolNames = tools.map(t => t.name).join(', ');
 
     return `# ${project.name} - Development Prompt
@@ -125,13 +141,20 @@ Build a ${project.name} application with the following specifications:
 **Refined Requirements:**
 ${idea.refined_text}
 
+## Design Specifications (CRITICAL - Must be implemented exactly)
+
+**Selected Mockup:** ${selectedMockup?.layout_style || 'Modern, clean interface'}
+- **Layout Architecture:** ${selectedMockup?.description || 'Responsive design with intuitive navigation'}
+- **Color Scheme:** ${selectedMockup?.color_scheme || 'Professional color palette'}
+- **Typography:** ${selectedMockup?.typography || 'Modern sans-serif with clear hierarchy'}
+- **Design Language:** ${selectedMockup?.design_language || 'Clean and modern'}
+- **UI Elements:** ${selectedMockup?.ui_elements?.join(', ') || 'Standard components'}
+- **Interactions:** ${selectedMockup?.interaction_patterns || 'Smooth hover states and transitions'}
+- **Responsive Design:** ${selectedMockup?.responsive_notes || 'Mobile-first approach'}
+
 ## Technical Specifications
 
 **Tech Stack:** ${toolNames}
-
-**UI/UX Style:** ${selectedMockup?.layout_style || 'Modern, clean interface'}
-- Layout: ${selectedMockup?.description || 'Responsive design with intuitive navigation'}
-- Color Scheme: ${selectedMockup?.color_scheme || 'Professional color palette'}
 
 ## Implementation Requirements
 
